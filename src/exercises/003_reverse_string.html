@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reverse String Test</title>
+  </head>
+  <body>
+    <script>
+      function reverseStringTwoPointer(str) {
+        // 1. Convert to array (Array.from is Unicode-aware)
+        // This step is O(n)
+        const arr = Array.from(str);
+
+        let left = 0;
+        let right = arr.length - 1;
+
+        // 2. Loop (swaps)
+        // This step is O(n/2), which simplifies to O(n)
+        while (left < right) {
+          // Swap the characters at the left and right pointers
+          const temp = arr[left];
+          arr[left] = arr[right];
+          arr[right] = temp;
+
+          // Move the pointers inward
+          left++;
+          right--;
+        }
+
+        // 3. Join the array back into a string
+        // This step is O(n)
+        return arr.join("");
+      }
+      function assertEqual(actual, expected, description) {
+        if (actual === expected) {
+          console.log(`PASS: ${description}`);
+        } else {
+          console.error(`FAIL: ${description}`);
+          console.error(`Expected "${expected}", got "${actual}"`);
+        }
+      }
+
+      assertEqual("racecar", reverseStringTwoPointer("racecar"), "racecar backwards is the same")
+      assertEqual("hello", reverseStringTwoPointer("olleh"), "hello backwards")
+    </script>
+  </body>
+</html>

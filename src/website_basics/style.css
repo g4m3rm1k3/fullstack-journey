@@ -1,0 +1,38 @@
+/* Root variables: like config constants */
+:root {
+  --bg: #0f172a;
+  --panel: #111827;
+  --text: #e5e7eb;
+  --muted: #94a3b8;
+  --accent: #22c55e;
+}
+
+/* Global reset */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+  margin: 0;
+}
+
+/* Layout areas */
+header,
+footer {
+  padding: 1.5rem;
+  border: 1px solid #1e293b;
+}
+
+/* Button */
+#demoBtn {
+  background: var(--accent);
+  color: #0b1220;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}

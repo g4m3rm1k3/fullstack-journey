@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      /**
+       * Adds two numbers together.
+       * @param {number} a - The first number.
+       * @param {number} b - The second number.
+       * @returns {number} The sum of a and b.
+       */
+      function add(a, b) {
+        return a + b;
+      }
+
+      function testAddFunction() {
+        const result = add(5, 10);
+        const expected = 15;
+
+        console.assert(
+          result === expected,
+          `Test Failed: Expected ${expected}, but got ${result}`
+        );
+
+        // If the assertion passes, this success message will appear.
+        if (result === expected) {
+          console.log("✅ Test Passed: add(5, 10) correctly returned 15.");
+        }
+      }
+
+      // Run the test
+      testAddFunction();
+    </script>
+  </body>
+</html>

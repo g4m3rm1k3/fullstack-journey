@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Hello World Test</title>
+  </head>
+  <body>
+    <h1 id="greeting"></h1>
+    <script>
+      // STEP 1: Write your goal (TDD mindset)
+      // Goal: The page should display "Hello, World!" in the h1 element.
+
+      // STEP 2: Predict (mental test)
+      // If I set innerText = "Hello, World!" , I expect the browser to render that text.
+
+      // STEP 3: Act (write the minimal code)
+      document.getElementById("greeting").innerText = "Hello, World!";
+
+      // STEP 4: Verify (manual test)
+      // Refresh the page and visually confirm the h1 shows "Hello, World!".
+
+      // STEP 5: Reflect
+      // This verifies DOM selection and element modification logic.
+
+      // STEP 6: Refactor
+      // Make it reusable later (we'll turn this into a function soon)
+    </script>
+    <script>
+      // STEP 7: Automated test
+      function assertEqual(actual, expected, description){
+        if (actual === expected){
+            console.log(`PASS: ${description}`);
+        }else{
+            console.error(`FAIL: ${description}`);
+            console.error(`Expected "${expected}", got "${actual}"`);
+        }
+      }
+
+      const text = document.getElementById("greeting").innerText;
+      assertEqual(text, "Hello, World!", "Greeting text should display correctly");
+    </script>
+  </body>
+</html>
